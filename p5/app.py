@@ -1,0 +1,1 @@
+print("Hello from Hajar's Python App inside Docker")

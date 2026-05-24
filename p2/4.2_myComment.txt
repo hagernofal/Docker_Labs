@@ -1,0 +1,5 @@
+Once the container my-ubuntu is removed,
+the file hello-docker is completely deleted and lost.
+This happens because Docker containers are stateless by nature.
+Any data or files created inside the container's writable layer are permanently destroyed when the container is deleted,
+unless we use Docker Volumes to persist the data.

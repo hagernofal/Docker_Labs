@@ -1,0 +1,29 @@
+What is the difference between?
+
+1.CMD vs ENTRYPOINT
+
+CMD
+Purpose: Sets a default command that can be easily overridden at runtime.
+Behavior: If a user appends any command at the end of `docker run`, 
+the entire `CMD` instruction is completely ignored and replaced by the new command.
+
+ENTRYPOINT
+Purpose: Sets a permanent, core command for the container, treating the container like a dedicated executable.
+Behavior: It is not easily overridden. If a user appends any arguments at the end of `docker run`,
+Docker does not replace the `ENTRYPOINT`. Instead, it appends those inputs as arguments to the core command.
+
+
+2.COPY vs ADD
+
+COPY
+Purpose: A straightforward, explicit, and secure file copying tool.
+Behavior: It simply takes a local file or folder and copies it exactly as-is into the container.
+Best Practice: This is the recommended method for standard development because it does exactly what it says without unexpected side effects.
+
+ADD
+Purpose:An advanced copying tool that includes two features:
+1.Automatic Tar Extraction: If the source file is a recognized compressed local archive (like `.tar`, `.tar.gz`, `.tgz`), 
+`ADD` will automatically unpack/extract it into the destination folder inside the container.
+2.Remote URL Support: It allows you to pass a remote URL as a source. 
+Docker will download the file from the internet directly into the container during the build process.
+
